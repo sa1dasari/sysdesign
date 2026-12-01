@@ -15,7 +15,7 @@ for (const ex of examples) {
   for (const width of [1280, 390]) {
     test(`${ex} at ${width}: no FAIL, WARN or warn`, () => {
       const out = join(mkdtempSync(join(tmpdir(), "sd-ex-")), "index.html");
-      const r = spawnSync(process.execPath, [join(root, "scripts/make.mjs"), join(root, "examples", ex, "spec.mjs"), "--no-open", "--width", String(width), "--out", out], {
+      const r = spawnSync(process.execPath, [join(root, "plugin/skills/sysdesign/scripts/make.mjs"), join(root, "examples", ex, "spec.mjs"), "--no-open", "--width", String(width), "--out", out], {
         encoding: "utf8", timeout: 120000,
         env: { ...process.env, CHROME: process.env.CHROME || chromium.executablePath() },
       });

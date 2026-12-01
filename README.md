@@ -28,7 +28,7 @@ Open the [live gallery](https://sa1dasari.github.io/sysdesign/), or open these f
 - `examples/rate-limiter/index.html` (HLD + LLD on one page)
 - `examples/netflix-recommendations/index.html` (HLD for a learner: lanes, walkthroughs, changes to try)
 
-Rebuild, check and open one with `node scripts/make.mjs examples/news-feed/spec.mjs`.
+Rebuild, check and open one with `node plugin/skills/sysdesign/scripts/make.mjs examples/news-feed/spec.mjs`.
 
 ## Install
 
@@ -45,10 +45,14 @@ On older Claude Code versions, add the marketplace first, then install:
 /plugin install sysdesign@sysdesign-marketplace
 ```
 
-Or as a personal skill, by cloning:
+Or as a personal skill: clone the repo and copy the skill folder into your skills directory (run the copy again after a `git pull` to update):
 
 ```sh
-git clone https://github.com/sa1dasari/sysdesign ~/.claude/skills/sysdesign
+git clone https://github.com/sa1dasari/sysdesign
+```
+
+```sh
+cp -r sysdesign/plugin/skills/sysdesign ~/.claude/skills/
 ```
 
 Then in Claude Code:
@@ -60,13 +64,13 @@ Then in Claude Code:
 /sysdesign --concept bloom filter
 ```
 
-No flag is needed: Claude picks the views. A flag only says which view should lead.
+No flag is needed: Claude picks the views. A flag only says which view should lead. Installed as a plugin, the command may appear as `/sysdesign:sysdesign`.
 
-Needs Node 20.10+. Chrome or Chromium is used by `scripts/check.mjs` (found on PATH, or set `CHROME=/path/to/chrome`). No packages to install.
+Needs Node 20.10+. Chrome or Chromium is used by `plugin/skills/sysdesign/scripts/check.mjs` (found on PATH, or set `CHROME=/path/to/chrome`). No packages to install.
 
 ## How it works
 
-`SKILL.md` tells Claude how to find the one force that shapes a design, explain it to a learner, and fill a spec (`references/spec-format.md` lists every field). `scripts/make.mjs` does the rest in one command: `build.mjs` validates the spec and inlines `kit/runtime.js` and `kit/style.css` into a single page, `check.mjs` opens it in headless Chrome, clicks every preset and walkthrough step and prints the resulting numbers, and then the page opens in your default browser. On a machine with no display it prints the file path instead.
+The plugin is the `plugin/` folder; the skill itself is `plugin/skills/sysdesign/`. Its `SKILL.md` tells Claude how to find the one force that shapes a design, explain it to a learner, and fill a spec (`references/spec-format.md` lists every field). `scripts/make.mjs` does the rest in one command: `build.mjs` validates the spec and inlines `kit/runtime.js` and `kit/style.css` into a single page, `check.mjs` opens it in headless Chrome, clicks every preset and walkthrough step and prints the resulting numbers, and then the page opens in your default browser. On a machine with no display it prints the file path instead.
 
 The simulator is a steady-state fluid model with M/M/1-shaped latency. It shows which tier saturates first and what users feel. It is not a production performance predictor.
 

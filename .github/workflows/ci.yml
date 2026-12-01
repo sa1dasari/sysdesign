@@ -22,5 +22,5 @@ jobs:
       - name: Examples build cleanly
         run: |
           for s in examples/*/spec.mjs; do
-            node scripts/build.mjs "$s" --out "$RUNNER_TEMP/$(basename "$(dirname "$s")").html"
+            node plugin/skills/sysdesign/scripts/build.mjs "$s" --out "$RUNNER_TEMP/$(basename "$(dirname "$s")").html"
           done

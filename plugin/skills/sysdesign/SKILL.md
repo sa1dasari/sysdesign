@@ -20,7 +20,7 @@ Turn a system design topic into a page the reader can poke. The reader should fi
 - **Plain words.** Define every term the first time it appears ("EVCache, an in-memory cache"). No unexplained acronyms. Short sentences.
 - **Numbers go late.** Put `estimation` near the end as "Go deeper", unless the topic is about scale itself.
 
-`examples/netflix-recommendations/` shows this style (for people browsing the repo; you do not need to read it).
+The repository's `examples/netflix-recommendations/` shows this style (for people browsing it; you do not need to read it).
 
 ## Be quick: aim for under 5 minutes
 

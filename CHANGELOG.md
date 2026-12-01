@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- The plugin now lives in `plugin/`, with the skill in `plugin/skills/sysdesign/`. Installs contain only what the skill runs; examples, docs, tests and CI stay in the repository.
+- Personal-skill install changed: clone the repo, then copy `plugin/skills/sysdesign` into `~/.claude/skills/`. The `/plugin` install is unchanged.
+
 ## 1.0.0
 
 - Skill packaged as a Claude Code plugin and marketplace.

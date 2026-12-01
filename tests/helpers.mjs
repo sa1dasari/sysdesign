@@ -4,7 +4,7 @@ import { join, dirname } from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { spawnSync } from "node:child_process";
-import { build } from "../scripts/build.mjs";
+import { build } from "../plugin/skills/sysdesign/scripts/build.mjs";
 
 // ESM import ignores NODE_PATH; CJS resolution honours it, and Playwright may live there.
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -34,7 +34,7 @@ export async function openPage(htmlPath, { width = 1280, reducedMotion = false }
 }
 
 export function runCheck(htmlPath, args = [], env = {}) {
-  const r = spawnSync(process.execPath, [join(root, "scripts/check.mjs"), htmlPath, ...args], {
+  const r = spawnSync(process.execPath, [join(root, "plugin/skills/sysdesign/scripts/check.mjs"), htmlPath, ...args], {
     encoding: "utf8",
     timeout: 60000,
     env: { ...process.env, CHROME: process.env.CHROME || chromium.executablePath(), ...env },

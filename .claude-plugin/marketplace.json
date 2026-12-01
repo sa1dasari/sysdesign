@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "sysdesign",
-      "source": "./",
+      "source": "./plugin",
       "description": "Explain any system design topic as an interactive page you can poke."
     }
   ]

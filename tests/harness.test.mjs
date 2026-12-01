@@ -23,8 +23,8 @@ test("mini spec passes check.mjs cleanly", async () => {
   assert.doesNotMatch(out, /FAIL|WARN/);
 });
 
-import { validate } from "../scripts/validate.mjs";
-import { lint } from "../scripts/validate.mjs";
+import { validate } from "../plugin/skills/sysdesign/scripts/validate.mjs";
+import { lint } from "../plugin/skills/sysdesign/scripts/validate.mjs";
 
 test("validate rejects unknown icon", () => {
   const spec = miniSpec(); spec.sections[1].nodes[1].icon = "rocket";

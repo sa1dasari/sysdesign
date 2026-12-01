@@ -45,6 +45,12 @@ On older Claude Code versions, add the marketplace first, then install:
 /plugin install sysdesign@sysdesign-marketplace
 ```
 
+With the [skills CLI](https://github.com/vercel-labs/skills), which also installs into Codex, Cursor, Copilot and other agents that read `SKILL.md` (add `-g` to install for all projects):
+
+```bash
+npx skills add sa1dasari/sysdesign --skill sysdesign
+```
+
 Or as a personal skill: clone the repo and copy the skill folder into your skills directory (run the copy again after a `git pull` to update):
 
 ```sh
